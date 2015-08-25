@@ -1,4 +1,4 @@
-The directories `csl` and `csl-locales` are pegged to a commit in https://github.com/citation-style-language/styles. This is where we pull our citation style slugs from. To update our citation styles, therefore, we simply need to update our `csl` and `csl-locales` directories by doing a `git pull` for each of them. The full instructions, including how to test the latest changes locally, are as follows:
+The directories `csl` and `csl-locales` are submodules, meaning they are pegged to a commit in https://github.com/citation-style-language/styles. This is where we pull our citation style slugs from. To update our citation styles, therefore, we simply need to update our `csl` and `csl-locales` directories by doing a `git pull` for each of them. The full instructions, including how to test the latest changes locally, are as follows:
 
 * Clone the Talis citeproc repo to your host machine
 ```bash
