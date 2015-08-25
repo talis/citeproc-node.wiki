@@ -1,3 +1,4 @@
+The directories `csl` and `csl-locales` are pegged to a commit in https://github.com/citation-style-language/styles. This is where we pull our citation style slugs from. To update our citation styles, therefore, we simply need to update our `csl` and `csl-locales` directories by doing a `git pull` for each of them. The full instructions, including how to test the latest changes locally, are as follows:
 
 * Clone the Talis citeproc repo to your host machine
 ```bash
@@ -18,11 +19,13 @@
     vagrant up & vagrant ssh
 ```
 
+Note: To get rid of the citeproc repo from your VM when you're done, you will need to delete this line from your Vagrantfile, and delete the `/vagrant/talis/citeproc-node` directory inside your VM.
+
 * Stop the default version of citeproc so we can instead use our new citeproc repo
 ```bash
     # Make sure puppet is not running
     sudo service puppet stop
-    # In order to stop the citeproc-js service starting the citeServer, we can rename the file temporarily (running puppet once we're done will return the script to its home)
+    # In order to stop the citeproc-js service starting the citeServer, we can rename the file temporarily (we'll want to return the script to its home once we're done - running puppet should fix it)
     sudo mv /usr/local/citeproc-node/lib/citeServer.js /usr/local/citeproc-node/lib/citeServer.js.back
     # Now find the process id of citeServer and kill it
     ps -ef | grep cite
@@ -51,7 +54,7 @@
     # Test your changes 
 ```
 
-* If you are happy with your changes, raise a PR for them in the citeproc repo
+* If you are happy with your changes, raise a PR for them in the Talis (not Zotero) citeproc repository - make sure you choose 'talis/citeproc-node` as the base repo!
 ```bash
     git checkout -b update-citeproc
     git status
