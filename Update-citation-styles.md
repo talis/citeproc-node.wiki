@@ -68,4 +68,4 @@ Note: To get rid of the citeproc repo from your VM when you're done, you will ne
 
 > For example, `s3://aspire-operations/binaries/citeproc-node/citeproc-node-36-849a8c7.tar.gz` implies a hash of `36-849a8c7`.
 
-* Now create a PR for [Puppet](https://github.com/talis/puppet) updating `hieradata/production/roles/tarl-jobs-02.yaml` with the new citeproc version. Merging this change will mean the next time puppet runs on live it will pull the new version.
+* Now create a PR for [Puppet](https://github.com/talis/puppet) updating `hieradata/production/roles/tarl-jobs-02.yaml`, `dev.pp`, `local.pp`, `dev-test.pp` and `lab.pp` with the new citeproc version. Merging this change will mean the next time puppet runs on live it will pull the new version.
